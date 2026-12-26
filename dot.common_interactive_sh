@@ -93,7 +93,6 @@ alias egrep='grep -E'
 alias fgrep='grep -F'
 
 # misc tools
-alias dua="$BREW_BIN/dua -t4 interactive"
 alias nrg='rg --color=never'
 alias webp2jpg='for w in *.webp; do convert "$w" "${w%.webp}.jpg" && rm "$w"; done'
 
@@ -660,6 +659,8 @@ then
     done
 fi
 unset _tool
+
+alias dua="$BREW_BIN/dua -t4 interactive"
 
 [ -f "$HOME/.config/broot/launcher/bash/br" ] && . "$HOME/.config/broot/launcher/bash/br"
 
