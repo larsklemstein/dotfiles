@@ -239,7 +239,11 @@ zle -N lk_fzf_dir_widget
 bindkey '^A' lk_fzf_dir_widget
 
 pbcopy() {
-    printf '\033]52;c;%s\a' "$(base64 | tr -d '\n')"
+    if [[ "$(uname -s)" == "Darwin" ]]; then
+        /usr/bin/pbcopy "$@"
+    else
+        printf '\033]52;c;%s\a' "$(base64 | tr -d '\n')"
+    fi
 }
 
 # ----------------------------------
