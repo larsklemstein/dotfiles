@@ -238,6 +238,10 @@ lk_fzf_dir_widget() {
 zle -N lk_fzf_dir_widget
 bindkey '^A' lk_fzf_dir_widget
 
+pbcopy() {
+    printf '\033]52;c;%s\a' "$(base64 | tr -d '\n')"
+}
+
 # ----------------------------------
 # Ctrl-E → DIRECTORY STACK
 # ----------------------------------
